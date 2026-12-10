@@ -20,7 +20,8 @@ export function kindOf(file) {
   return 'other';
 }
 
-function once(el, ev) { return new Promise((res, rej) => { el.addEventListener(ev, res, { once: true }); el.addEventListener('error', () => rej(el.error || new Error('Could not read this file')), { once: true }); }); }
+// Wait for one event, but give up after a while so a file the phone can't read never leaves the app stuck.
+function once(el, ev, ms = 8000) { return new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('Timed out reading this file')), ms); el.addEventListener(ev, (e) => { clearTimeout(t); res(e); }, { once: true }); el.addEventListener('error', () => { clearTimeout(t); rej(el.error || new Error('Could not read this file')); }, { once: true }); }); }
 
 // Length, size and a small picture for a video, photo or audio file.
 export async function probe(blob, kind) {

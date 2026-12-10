@@ -22,6 +22,7 @@ const P = {
   plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
   chev: '<path d="M9 18l6-6-6-6"/>',
   play: '<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
   pause: '<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>',
   clips: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
   layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/>',
