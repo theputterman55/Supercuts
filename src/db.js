@@ -4,10 +4,15 @@ const DB_NAME = 'supercuts';
 const DB_VERSION = 1;
 let dbPromise = null;
 
+// Some pages (like a preview frame) block IndexedDB. Then everything is kept in memory until the page closes.
+const mem = { media: new Map(), projects: new Map() };
+let useMem = false;
+
 function open() {
   if (dbPromise) return dbPromise;
   dbPromise = new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    let req;
+    try { req = indexedDB.open(DB_NAME, DB_VERSION); } catch (e) { useMem = true; return resolve(null); }
     req.onupgradeneeded = () => {
       const db = req.result;
       if (!db.objectStoreNames.contains('media')) {
@@ -21,7 +26,7 @@ function open() {
       }
     };
     req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+    req.onerror = () => { useMem = true; resolve(null); };
   });
   return dbPromise;
 }
@@ -47,12 +52,21 @@ function reqP(req) {
 
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
-export const db = {
+const memDb = {
+  put: async (store, v) => { mem[store].set(v.id, v); return v.id; },
+  get: async (store, id) => mem[store].get(id),
+  del: async (store, id) => { mem[store].delete(id); },
+  all: async (store) => [...mem[store].values()],
+};
+const pick = (op) => (...a) => open().then(() => (useMem ? memDb[op](...a) : idb[op](...a)));
+const idb = {
   put: (store, value) => tx(store, 'readwrite', (s) => reqP(s.put(value))),
   get: (store, id) => tx(store, 'readonly', (s) => reqP(s.get(id))),
   del: (store, id) => tx(store, 'readwrite', (s) => reqP(s.delete(id))),
   all: (store) => tx(store, 'readonly', (s) => reqP(s.getAll())),
 };
+export const db = { put: pick('put'), get: pick('get'), del: pick('del'), all: pick('all') };
+export const storageIsTemporary = () => useMem;
 
 // Newest first
 export async function listMedia(kind) {

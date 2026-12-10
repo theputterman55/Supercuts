@@ -14,7 +14,7 @@ const LAYOUTS = [
 
 export async function newProjectScreen() {
   const s = loadSettings();
-  const n = Number(localStorage.getItem('supercuts.count') || 0) + 1;
+  let n = 1; try { n = Number(localStorage.getItem('supercuts.count') || 0) + 1; } catch {}
   const state = { name: `Project ${n}`, layout: s.layout, aspect: s.aspect };
   const grid = h('div', { class: 'lgrid' });
   for (const L of LAYOUTS) {
@@ -29,7 +29,7 @@ export async function newProjectScreen() {
     const p = { id: uid(), name: state.name.trim() || `Project ${n}`, created: Date.now(), layout: state.layout, split: 0.5, pip: { x: 0.92, y: 0.92, w: 0.36 }, swap: false, aspect: state.aspect,
       tracks: { main: null, overlay: null, music: null, voice: null } };
     await saveProject(p);
-    localStorage.setItem('supercuts.count', String(n));
+    try { localStorage.setItem('supercuts.count', String(n)); } catch {}
     // Replace this page so back from the editor skips the picker.
     history.replaceState({ depth: history.state?.depth ?? 0 }, '', `#/editor/${p.id}`);
     window.dispatchEvent(new HashChangeEvent('hashchange'));

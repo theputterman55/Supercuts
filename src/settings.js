@@ -12,9 +12,10 @@ export const DEFAULTS = {
 };
 export function loadSettings() {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
-  catch { return { ...DEFAULTS }; }
+  catch { return { ...DEFAULTS, ...(memSettings || {}) }; }
 }
-export function saveSettings(s) { localStorage.setItem(KEY, JSON.stringify(s)); applySettings(s); }
+let memSettings = null;
+export function saveSettings(s) { memSettings = { ...s }; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} applySettings(s); }
 export function applySettings(s = loadSettings()) {
   const root = document.documentElement;
   const dark = s.theme === 'dark' || (s.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
