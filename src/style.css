@@ -18,6 +18,12 @@ a{color:var(--teal)}
 .back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--text);padding:0;border-radius:8px}
 .home-hdr{display:flex;align-items:center;gap:12px;padding:1.5rem 1.25rem .5rem}
 .home-hdr h1{margin:0;font-size:1.9rem;font-weight:700;flex:1}
+.ai-tag{display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:var(--sub);line-height:1.2;text-align:right;flex-shrink:0}
+.ai-tag-top{display:flex;align-items:center;gap:6px;font-size:.95rem;font-weight:600;white-space:nowrap}
+.ai-tag-note{font-size:.9rem;white-space:nowrap}
+.ai-tag .dot{flex-shrink:0;width:9px;height:9px;border-radius:50%;background:var(--sub);display:inline-block}
+.ai-tag.on{color:var(--teal)}
+.ai-tag.on .dot{background:var(--teal)}
 h2{margin:.5rem 0 0;font-size:1.2rem;font-weight:700}
 h2.teal{color:var(--teal)}
 /* Hollow teal button, half width, centered, slightly rounded */

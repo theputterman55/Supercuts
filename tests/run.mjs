@@ -1,10 +1,17 @@
 import assert from 'node:assert/strict';
 import { outputSize, layoutRects, coverCrop } from '../src/engine/layout.js';
+import { aiStatus } from '../src/settings.js';
 import { projectDuration, sourceTime, normalizeClip, fmtTime } from '../src/engine/timeline.js';
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok', name); };
 
+t('AI label off until a key is saved', () => {
+  assert.deepEqual(aiStatus({ aiKey: '' }), { on: false, title: 'AI off', note: 'Needs API key' });
+  assert.equal(aiStatus({ aiKey: '   ' }).on, false);
+  assert.equal(aiStatus({}).on, false);
+  assert.deepEqual(aiStatus({ aiKey: 'sk-123' }), { on: true, title: 'AI on', note: '' });
+});
 t('output sizes', () => {
   assert.deepEqual(outputSize('9:16', 1080), { width: 1080, height: 1920 });
   assert.deepEqual(outputSize('9:16', 720), { width: 720, height: 1280 });

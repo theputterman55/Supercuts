@@ -9,7 +9,13 @@ export const DEFAULTS = {
   fps: 30,                // 30 | 60
   saveTo: 'download',     // download | share
   extractFormat: 'm4a',   // m4a | mp3 | wav
+  aiKey: '',              // API key for the phase two assistant; the Home label reads AI on once it's set
 };
+// What the Home label next to the mic says.
+export function aiStatus(s = loadSettings()) {
+  const on = typeof s.aiKey === 'string' && s.aiKey.trim().length > 0;
+  return on ? { on, title: 'AI on', note: '' } : { on, title: 'AI off', note: 'Needs API key' };
+}
 export function loadSettings() {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
   catch { return { ...DEFAULTS, ...(memSettings || {}) }; }

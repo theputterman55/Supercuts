@@ -3,6 +3,7 @@ import { h, icon, footer, toast } from '../ui.js';
 import { listProjects, listMedia } from '../db.js';
 import { thumbEl } from '../ui.js';
 import { ago, LAYOUT_NAMES } from './common.js';
+import { aiStatus } from '../settings.js';
 
 function tile(title, ic, href, count, body) {
   return h('a', { class: 'tile', href },
@@ -25,8 +26,12 @@ export async function homeScreen() {
     h('a', { class: 'tbtn', href: '#/upload' }, icon('upload', 18), 'Upload'),
     h('a', { class: 'tbtn', href: '#/extract' }, icon('music', 18), 'Extract audio'),
     h('a', { class: 'tbtn', href: '#/settings' }, icon('gear', 18), 'Settings'));
+  const ai = aiStatus();
+  const aiLabel = h('div', { class: 'ai-tag' + (ai.on ? ' on' : ''), role: 'status' },
+    h('span', { class: 'ai-tag-top' }, h('i', { class: 'dot' }), ai.title),
+    ai.note ? h('span', { class: 'ai-tag-note' }, ai.note) : null);
   const el = h('div', { class: 'screen' },
-    h('header', { class: 'home-hdr' }, h('h1', {}, 'Supercuts'),
+    h('header', { class: 'home-hdr' }, h('h1', {}, 'Supercuts'), aiLabel,
       h('button', { class: 'mic', type: 'button', 'aria-label': 'Ask Supercuts', onclick: () => toast('The voice assistant is coming in phase two') }, icon('mic', 22))),
     h('div', { class: 'scroll' }, h('div', { class: 'grid2' },
       tile('Projects', 'layer', '#/projects', `${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`, projBody),
