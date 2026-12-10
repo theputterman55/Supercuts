@@ -16,7 +16,7 @@ a{color:var(--teal)}
 .hdr{display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem .5rem .5rem;min-height:64px}
 .hdr h1{margin:0;font-size:1.5rem;font-weight:700;flex:1}
 .back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--text);padding:0;border-radius:8px}
-.home-hdr{padding:1.5rem 1.25rem .5rem}
+.home-hdr{display:flex;align-items:center;gap:12px;padding:1.5rem 1.25rem .5rem}
 .home-hdr h1{margin:0;font-size:1.9rem;font-weight:700;flex:1}
 h2{margin:.5rem 0 0;font-size:1.2rem;font-weight:700}
 h2.teal{color:var(--teal)}
@@ -76,7 +76,7 @@ h2.teal{color:var(--teal)}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tgrid .thumb{width:100% !important;height:62px !important}
 .tbtn{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border:2px solid var(--teal);border-radius:8px;color:var(--teal);font-size:.92rem;font-weight:600;text-decoration:none}
-.mic{width:48px;height:48px;border-radius:50%;border:2px solid var(--teal);color:var(--teal);display:flex;align-items:center;justify-content:center}
+.mic{width:48px;height:48px;flex-shrink:0;border-radius:50%;border:2px solid var(--teal);background:transparent;color:var(--teal);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .thumb{display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--clip);color:#fff;overflow:hidden;flex-shrink:0}
 .thumb img{width:100%;height:100%;object-fit:cover}
 /* Lists */
