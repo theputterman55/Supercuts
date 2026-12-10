@@ -1,0 +1,20 @@
+{
+  "name": "supercuts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Supercuts: personal split-screen and reaction video editor for the phone",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tests/run.mjs"
+  },
+  "dependencies": {
+    "@mediabunny/mp3-encoder": "1.66.7",
+    "mediabunny": "1.66.7"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
