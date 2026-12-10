@@ -69,23 +69,26 @@ export async function editorScreen(id) {
     media[m.id] = m; save(); refresh();
   };
 
-  // Drag the divider, or move the reaction box. Tap an empty spot to add a clip.
-  let drag = null;
+  // Drag the divider, or move the reaction box. A quick tap on an empty spot adds a clip.
+  // The picker opens when the finger lifts, so the same tap can't land on the new window and close it again.
+  let drag = null, tap = null;
   stage.addEventListener('pointerdown', (e) => {
     const b = canvas.getBoundingClientRect();
     const x = ((e.clientX - b.left) / b.width) * canvas.width, y = ((e.clientY - b.top) / b.height) * canvas.height;
     const r = layoutRects(p.layout, canvas.width, canvas.height, p.split, p.pip, p.swap);
     const inR = (q) => q && x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h;
+    tap = null;
     if (r.divider && (r.divider.vertical ? Math.abs(x - r.divider.x) < 40 : Math.abs(y - r.divider.y) < 40)) drag = { kind: 'split', b };
     else if (p.layout === 'pip' && inR(r.overlay) && p.tracks.overlay) drag = { kind: 'pip', b, ox: x - r.overlay.x, oy: y - r.overlay.y, r };
     else {
       const k = inR(r.overlay) ? 'overlay' : 'main';
-      if (!p.tracks[k]) return k === 'main' ? pickMain() : pickOverlay();
+      if (!p.tracks[k]) tap = { k, x: e.clientX, y: e.clientY, id: e.pointerId };
       return;
     }
     stage.setPointerCapture(e.pointerId);
   });
   stage.addEventListener('pointermove', (e) => {
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 12) tap = null;
     if (!drag) return;
     const b = drag.b;
     if (drag.kind === 'split') {
@@ -98,8 +101,13 @@ export async function editorScreen(id) {
     }
     player.draw();
   });
-  const end = () => { if (drag) { drag = null; save(); } };
+  const end = (e) => {
+    if (drag) { drag = null; save(); }
+    const t = tap; tap = null;
+    if (t && e.type === 'pointerup' && e.pointerId === t.id) { e.preventDefault(); t.k === 'main' ? pickMain() : pickOverlay(); }
+  };
   stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  stage.addEventListener('contextmenu', (e) => e.preventDefault());
 
   const pickMain = () => pickMedia('Main video', ['video', 'image'], (m) => setClip('main', m));
   const pickOverlay = () => pickMedia('Reaction', ['video', 'image'], (m) => setClip('overlay', m),

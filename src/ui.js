@@ -132,7 +132,9 @@ export function toast(msg, ms = 2600) {
 // Bottom sheet over the current screen, back arrow closes it.
 export function sheet(title, body, { onclose } = {}) {
   const close = () => { wrap.remove(); onclose?.(); };
-  const wrap = h('div', { class: 'sheet-wrap', onclick: (e) => { if (e.target === wrap) close(); } },
+  // Ignore a tap on the dimmed backdrop in the first moments, so the tap that opened the sheet can't also close it.
+  const opened = performance.now();
+  const wrap = h('div', { class: 'sheet-wrap', onclick: (e) => { if (e.target === wrap && performance.now() - opened > 400) close(); } },
     h('section', { class: 'sheet', 'aria-label': title },
       h('div', { class: 'grab', 'aria-hidden': 'true' }),
       h('div', { class: 'sheet-hdr' }, h('button', { class: 'back', 'aria-label': 'Back', onclick: close }, icon('back', 26)), h('h1', {}, title)),
