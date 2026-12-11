@@ -12,6 +12,9 @@ const LAYOUTS = [
   { value: 'cutout', sub: 'Coming in phase two', soon: true, mini: () => [h('div', { class: 'a', style: { flex: 1 } }), h('div', { class: 'l', style: { position: 'absolute', left: '30%', bottom: 0, width: '40%', height: '70%', borderRadius: '40% 40% 0 0', opacity: '.8' } })] },
 ];
 
+// Name sits on one line beside its label so the whole page fits one phone screen.
+const slimField = (el) => { el.classList.add('slim'); return el; };
+
 export async function newProjectScreen() {
   const s = loadSettings();
   let n = 1; try { n = Number(localStorage.getItem('supercuts.count') || 0) + 1; } catch {}
@@ -35,8 +38,8 @@ export async function newProjectScreen() {
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   };
   return { el: h('div', { class: 'screen' }, header('New project'),
-    h('div', { class: 'scroll pad col' },
-      field('pname', 'Name', state.name, (v) => (state.name = v)),
+    h('div', { class: 'scroll pad col tight' },
+      slimField(field('pname', 'Name', state.name, (v) => (state.name = v))),
       h('h2', { class: 'sect' }, 'Layout'), grid,
       seg('Size', [{ value: '9:16', label: '9:16', sub: 'Reels' }, { value: '4:5', label: '4:5', sub: 'Feed' }, { value: '1:1', label: '1:1', sub: 'Square' }, { value: '16:9', label: '16:9', sub: 'Wide' }], state.aspect, (v) => (state.aspect = v)),
       h('p', { class: 'sub' }, 'You can change the layout and size later.'),
